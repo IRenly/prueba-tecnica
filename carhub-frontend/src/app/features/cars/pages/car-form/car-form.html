@@ -1,0 +1,86 @@
+<form (ngSubmit)="save()" #f="ngForm" class="max-w-xl mx-auto space-y-4 overflow-visible">
+  <h2 class="text-2xl font-semibold text-neutral-100">{{ id ? 'Editar' : 'Nuevo' }} auto</h2>
+
+  <label class="block">
+    <span class="block text-sm text-neutral-300">Marca</span>
+    <input class="mt-1 w-full px-3 py-2 bg-neutral-900 text-neutral-100 placeholder-neutral-500 border border-neutral-700 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500" name="brand" [(ngModel)]="form.brand" required />
+  </label>
+
+  <label class="block">
+    <span class="block text-sm text-neutral-300">Modelo</span>
+    <input class="mt-1 w-full px-3 py-2 bg-neutral-900 text-neutral-100 placeholder-neutral-500 border border-neutral-700 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500" name="model" [(ngModel)]="form.model" required />
+  </label>
+
+  <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+    <label class="block">
+      <span class="block text-sm text-neutral-300">Año</span>
+      <div class="mt-1 relative z-50">
+        <input type="hidden" name="year" [(ngModel)]="form.year" required />
+        <button type="button" 
+                class="year-dropdown-btn w-full px-3 py-2 bg-neutral-900 text-neutral-100 border border-neutral-700 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 text-left flex items-center justify-between"
+                (click)="toggleYearDropdown()">
+          <span>{{ form.year || 'Selecciona un año' }}</span>
+          <svg class="w-4 h-4 transition-transform flex-shrink-0" [class.rotate-180]="yearDropdownOpen" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+          </svg>
+        </button>
+        @if (yearDropdownOpen) {
+          <div class="year-dropdown absolute z-[9999] w-full mt-1 bg-neutral-800 border border-neutral-700 rounded-md shadow-xl max-h-60 overflow-auto">
+            @for (year of years; track year) {
+              <div class="year-option px-3 py-2 hover:bg-neutral-700 cursor-pointer"
+                   [class.bg-neutral-700]="form.year === year"
+                   (click)="selectYear(year)">
+                <span class="text-neutral-100">{{ year }}</span>
+              </div>
+            }
+          </div>
+        }
+      </div>
+    </label>
+
+    <label class="block">
+      <span class="block text-sm text-neutral-300">Placa</span>
+      <input class="mt-1 w-full px-3 py-2 bg-neutral-900 text-neutral-100 placeholder-neutral-500 border border-neutral-700 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500" name="licensePlate" [(ngModel)]="form.licensePlate" required />
+    </label>
+
+    <label class="block">
+      <span class="block text-sm text-neutral-300">Color</span>
+      <div class="mt-1 relative z-50">
+        <div class="flex items-stretch gap-3">
+          <span class="inline-flex items-center h-[42px] w-8 rounded border-2 border-neutral-600 flex-shrink-0" [style.background-color]="selectedColorValue"></span>
+          <button type="button" 
+                  class="color-dropdown-btn flex-1 px-3 py-2 bg-neutral-900 text-neutral-100 border border-neutral-700 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 text-left flex items-center justify-between"
+                  (click)="toggleColorDropdown()">
+            <span>{{ selectedColorLabel }}</span>
+            <svg class="w-4 h-4 transition-transform flex-shrink-0" [class.rotate-180]="colorDropdownOpen" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+            </svg>
+          </button>
+        </div>
+        @if (colorDropdownOpen) {
+          <div class="color-dropdown absolute z-[9999] w-full mt-1 bg-neutral-800 border border-neutral-700 rounded-md shadow-xl max-h-60 overflow-auto">
+            @for (c of colors; track c.value) {
+              <div class="color-option px-3 py-2 hover:bg-neutral-700 cursor-pointer flex items-center gap-3"
+                   [class.bg-neutral-700]="form.color === c.label"
+                   (click)="selectColor(c)">
+                <span class="inline-block h-5 w-5 rounded border border-neutral-600" [style.background-color]="c.value"></span>
+                <span class="text-neutral-100">{{ c.label }}</span>
+              </div>
+            }
+          </div>
+        }
+      </div>
+    </label>
+  </div>
+
+  <div class="flex justify-end gap-2">
+    <button class="p-2 rounded-md bg-blue-600 hover:bg-blue-700 text-white flex items-center justify-center disabled:opacity-50" 
+            title="Guardar auto"
+            [disabled]="f.invalid" 
+            type="submit">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="h-5 w-5">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5"/>
+      </svg>
+    </button>
+  </div>
+</form>

@@ -1,0 +1,45 @@
+{
+    // Use IntelliSense to learn about possible attributes.
+    // Hover to view descriptions of existing attributes.
+    // For more information, visit: https://go.microsoft.com/fwlink/?linkid=830387
+    "version": "0.2.0",
+    
+    "configurations": [
+        {
+            "type": "java",
+            "name": "Current File",
+            "request": "launch",
+            "mainClass": "${file}"
+        },
+        {
+            "type": "java",
+            "name": "Application",
+            "request": "launch",
+            "mainClass": "irenly.carhub.Application",
+            "projectName": "carhub",
+            "cwd": "${workspaceFolder}/carhub",
+            
+            // OPCIÓN RECOMENDADA: Cargar automáticamente desde .env
+            // Requiere la extensión "DotENV" de VS Code (mikestead)
+            // Instala desde: https://marketplace.visualstudio.com/items?itemName=mikestead.dotenv
+            "envFile": "${workspaceFolder}/carhub/.env",
+            
+            // ALTERNATIVA: Si no quieres usar extensión, descomenta esto y comenta envFile
+            // Estas variables SOLO aplican a esta ejecución en VS Code, NO son globales del sistema
+            // "env": {
+            //     "SERVER_PORT": "${env:SERVER_PORT}",
+            //     "DB_HOST": "${env:DB_HOST}",
+            //     "DB_PORT": "${env:DB_PORT}",
+            //     "DB_NAME": "${env:DB_NAME}",
+            //     "DB_USERNAME": "${env:DB_USERNAME}",
+            //     "DB_PASSWORD": "${env:DB_PASSWORD}",
+            //     "JWT_ISSUER": "${env:JWT_ISSUER}",
+            //     "JWT_EXPIRATION": "${env:JWT_EXPIRATION}",
+            //     "JWT_REFRESH_EXPIRATION": "${env:JWT_REFRESH_EXPIRATION}",
+            //     "JWT_SECRET": "${env:JWT_SECRET}",
+            //     "HIBERNATE_SHOW_SQL": "${env:HIBERNATE_SHOW_SQL}",
+            //     "FLYWAY_ENABLED": "${env:FLYWAY_ENABLED}"
+            // }
+        }
+    ]
+}

@@ -1,0 +1,69 @@
+<section class="space-y-4">
+  <div class="flex items-center justify-between">
+    <h2 class="text-2xl font-semibold text-neutral-100">{{ isAdmin ? 'Todos los autos' : 'Mis autos' }}</h2>
+    <button class="p-2 rounded-md bg-blue-600 hover:bg-blue-700 text-white flex items-center justify-center" 
+            title="Nuevo auto"
+            (click)="goNew()">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="h-5 w-5">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M12 5v14M5 12h14"/>
+      </svg>
+    </button>
+  </div>
+
+  <div class="flex flex-col sm:flex-row gap-2 sm:items-center justify-between">
+    <input [(ngModel)]="search" class="w-full sm:max-w-xs px-3 py-2 bg-neutral-900 text-neutral-100 placeholder-neutral-500 border border-neutral-700 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500" placeholder="Buscar por marca, modelo o placa" />
+  </div>
+
+  <div class="overflow-x-auto border border-neutral-700 rounded-lg">
+    <table class="min-w-full divide-y divide-neutral-700">
+      <thead class="bg-neutral-800">
+        <tr>
+          @if (isAdmin) {
+            <th class="px-4 py-2 text-left text-xs font-semibold text-neutral-300">Usuario ID</th>
+          }
+          <th class="px-4 py-2 text-left text-xs font-semibold text-neutral-300">Marca</th>
+          <th class="px-4 py-2 text-left text-xs font-semibold text-neutral-300">Modelo</th>
+          <th class="px-4 py-2 text-left text-xs font-semibold text-neutral-300">Año</th>
+          <th class="px-4 py-2 text-left text-xs font-semibold text-neutral-300">Placa</th>
+          <th class="px-4 py-2 text-left text-xs font-semibold text-neutral-300">Color</th>
+          <th class="px-4 py-2"></th>
+        </tr>
+      </thead>
+      <tbody class="bg-neutral-900 divide-y divide-neutral-800">
+        <tr *ngFor="let car of filteredCars">
+          @if (isAdmin) {
+            <td class="px-4 py-2 text-neutral-400 text-sm">{{ car.userId }}</td>
+          }
+          <td class="px-4 py-2 font-semibold">{{ car.brand }}</td>
+          <td class="px-4 py-2">{{ car.model }}</td>
+          <td class="px-4 py-2">{{ car.year }}</td>
+          <td class="px-4 py-2">{{ car.licensePlate }}</td>
+          <td class="px-4 py-2">
+            <span class="inline-flex items-center gap-2">
+              <span class="inline-block h-5 w-5 rounded border border-neutral-600" [style.background-color]="getColorValue(car.color)"></span>
+              <span class="text-sm text-neutral-200">{{ car.color }}</span>
+            </span>
+          </td>
+          <td class="px-4 py-2">
+            <div class="flex gap-2 justify-end">
+              <button class="p-2 rounded-md bg-amber-500 hover:bg-amber-600 text-black flex items-center justify-center" 
+                      title="Editar auto"
+                      (click)="edit(car)">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="h-4 w-4">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M16.862 4.487l1.687-1.688a1.875 1.875 0 112.652 2.652L10.582 16.07a4.5 4.5 0 01-1.897 1.13L6 18l.8-2.685a4.5 4.5 0 011.13-1.897l8.932-8.931zm0 0L19.5 7.125M18 14v4.75A2.25 2.25 0 0115.75 21H5.25A2.25 2.25 0 013 18.75V8.25A2.25 2.25 0 015.25 6H10"/>
+                </svg>
+              </button>
+              <button class="p-2 rounded-md bg-red-600 hover:bg-red-700 text-white flex items-center justify-center" 
+                      title="Eliminar auto"
+                      (click)="remove(car)">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="h-4 w-4">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+                </svg>
+              </button>
+            </div>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>

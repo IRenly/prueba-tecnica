@@ -1,0 +1,124 @@
+/* Car form styles */
+.year-dropdown-btn {
+  cursor: pointer;
+  transition: border-color 0.2s;
+}
+
+.year-dropdown-btn:hover {
+  border-color: #3b82f6;
+}
+
+.year-dropdown {
+  position: absolute;
+  z-index: 9999;
+  top: 100%;
+  left: 0;
+  right: 0;
+  scrollbar-width: thin;
+  scrollbar-color: #404040 #262626;
+}
+
+.year-dropdown::-webkit-scrollbar {
+  width: 6px;
+}
+
+.year-dropdown::-webkit-scrollbar-track {
+  background: #262626;
+  border-radius: 3px;
+}
+
+.year-dropdown::-webkit-scrollbar-thumb {
+  background: #404040;
+  border-radius: 3px;
+}
+
+.year-dropdown::-webkit-scrollbar-thumb:hover {
+  background: #525252;
+}
+
+.year-option {
+  transition: background-color 0.15s;
+}
+
+.year-option:first-child {
+  border-top-left-radius: 6px;
+  border-top-right-radius: 6px;
+}
+
+.year-option:last-child {
+  border-bottom-left-radius: 6px;
+  border-bottom-right-radius: 6px;
+}
+
+.year-select {
+  background-color: #171717; /* neutral-900 */
+  color: #f5f5f5; /* neutral-100 */
+  cursor: pointer;
+}
+
+.year-select option {
+  background-color: #262626 !important; /* neutral-800 */
+  color: #f5f5f5 !important; /* neutral-100 */
+  padding: 12px;
+}
+
+.year-select:hover {
+  border-color: #3b82f6; /* blue-500 */
+}
+
+.year-select:focus {
+  outline: none;
+  border-color: #3b82f6; /* blue-500 */
+  box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.5);
+}
+
+.color-dropdown-btn {
+  cursor: pointer;
+  transition: border-color 0.2s;
+}
+
+.color-dropdown-btn:hover {
+  border-color: #3b82f6;
+}
+
+.color-dropdown {
+  position: absolute;
+  z-index: 9999;
+  top: 100%;
+  left: 0;
+  right: 0;
+  scrollbar-width: thin;
+  scrollbar-color: #404040 #262626;
+}
+
+.color-dropdown::-webkit-scrollbar {
+  width: 6px;
+}
+
+.color-dropdown::-webkit-scrollbar-track {
+  background: #262626;
+  border-radius: 3px;
+}
+
+.color-dropdown::-webkit-scrollbar-thumb {
+  background: #404040;
+  border-radius: 3px;
+}
+
+.color-dropdown::-webkit-scrollbar-thumb:hover {
+  background: #525252;
+}
+
+.color-option {
+  transition: background-color 0.15s;
+}
+
+.color-option:first-child {
+  border-top-left-radius: 6px;
+  border-top-right-radius: 6px;
+}
+
+.color-option:last-child {
+  border-bottom-left-radius: 6px;
+  border-bottom-right-radius: 6px;
+}

@@ -1,0 +1,138 @@
+<section class="space-y-6">
+  <h2 class="text-2xl font-semibold text-neutral-100">Dashboard</h2>
+
+  @if (loading()) {
+    <div class="text-center py-8 text-neutral-400">Cargando datos...</div>
+  } @else {
+    <!-- Tarjetas de estadísticas -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+      <div class="rounded-lg border border-blue-700/50 bg-gradient-to-br from-blue-900/50 to-blue-800/30 p-4 shadow-lg shadow-blue-900/20">
+        <div class="text-sm text-blue-300 font-medium">Autos</div>
+        <div class="mt-2 text-3xl font-bold text-blue-100">{{ total() }}</div>
+        <div class="mt-2 text-xs text-blue-400">Total de vehículos</div>
+      </div>
+      <div class="rounded-lg border border-green-700/50 bg-gradient-to-br from-green-900/50 to-green-800/30 p-4 shadow-lg shadow-green-900/20">
+        <div class="text-sm text-green-300 font-medium">Marcas</div>
+        <div class="mt-2 text-3xl font-bold text-green-100">{{ totalBrands() }}</div>
+        <div class="mt-2 text-xs text-green-400">Marcas únicas</div>
+      </div>
+      <div class="rounded-lg border border-amber-700/50 bg-gradient-to-br from-amber-900/50 to-amber-800/30 p-4 shadow-lg shadow-amber-900/20">
+        <div class="text-sm text-amber-300 font-medium">Modelos</div>
+        <div class="mt-2 text-3xl font-bold text-amber-100">{{ totalModels() }}</div>
+        <div class="mt-2 text-xs text-amber-400">Modelos únicos</div>
+      </div>
+      <div class="rounded-lg border border-purple-700/50 bg-gradient-to-br from-purple-900/50 to-purple-800/30 p-4 shadow-lg shadow-purple-900/20">
+        <div class="text-sm text-purple-300 font-medium">Año promedio</div>
+        <div class="mt-2 text-3xl font-bold text-purple-100">{{ avgYear() }}</div>
+        <div class="mt-2 text-xs text-purple-400">Año promedio</div>
+      </div>
+      @if (session.isCurrentUserAdmin && totalUsers() > 0) {
+        <div class="rounded-lg border border-pink-700/50 bg-gradient-to-br from-pink-900/50 to-pink-800/30 p-4 shadow-lg shadow-pink-900/20 sm:col-start-1 lg:col-start-auto">
+          <div class="text-sm text-pink-300 font-medium">Usuarios</div>
+          <div class="mt-2 text-3xl font-bold text-pink-100">{{ totalUsers() }}</div>
+          <div class="mt-2 text-xs text-pink-400">Total de usuarios</div>
+        </div>
+      }
+    </div>
+
+    <!-- Gráficas -->
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+      <!-- Autos por marca -->
+      <div class="rounded-lg border border-neutral-700 bg-gradient-to-br from-neutral-800 to-neutral-800/50 p-6 shadow-lg">
+        <h3 class="text-lg font-semibold text-neutral-100 mb-4">Autos por Marca</h3>
+        @if (carsByBrand().length > 0) {
+          <div class="space-y-3">
+            @for (item of carsByBrand(); track item.label) {
+              <div class="flex items-center gap-3">
+                <div class="w-24 text-sm text-neutral-300 truncate">{{ item.label }}</div>
+                <div class="flex-1 flex items-center gap-2">
+                  <div class="flex-1 h-6 bg-neutral-700 rounded-full overflow-hidden">
+                    <div class="h-full rounded-full transition-all" 
+                         [style.width.%]="getBarHeight(item.value, maxBrandValue())"
+                         [style.background]="getBarColor($index)"></div>
+                  </div>
+                  <span class="text-sm font-semibold text-neutral-200 w-8 text-right">{{ item.value }}</span>
+                </div>
+              </div>
+            }
+          </div>
+        } @else {
+          <p class="text-neutral-500 text-sm">No hay datos disponibles</p>
+        }
+      </div>
+
+      <!-- Autos por color -->
+      <div class="rounded-lg border border-neutral-700 bg-gradient-to-br from-neutral-800 to-neutral-800/50 p-6 shadow-lg">
+        <h3 class="text-lg font-semibold text-neutral-100 mb-4">Autos por Color</h3>
+        @if (carsByColor().length > 0) {
+          <div class="grid grid-cols-2 gap-4">
+            @for (item of carsByColor(); track item.label) {
+              <div class="flex items-center gap-3 p-3 rounded-lg bg-neutral-700/50">
+                <div class="w-8 h-8 rounded-full border-2 border-neutral-600" 
+                     [style.background-color]="getColorHex(item.label)"></div>
+                <div class="flex-1">
+                  <div class="text-sm font-medium text-neutral-200">{{ item.label }}</div>
+                  <div class="text-xs text-neutral-400">{{ item.value }} auto{{ item.value !== 1 ? 's' : '' }}</div>
+                </div>
+              </div>
+            }
+          </div>
+        } @else {
+          <p class="text-neutral-500 text-sm">No hay datos disponibles</p>
+        }
+      </div>
+
+      <!-- Autos por mes -->
+      <div class="rounded-lg border border-neutral-700 bg-gradient-to-br from-neutral-800 to-neutral-800/50 p-6 shadow-lg">
+        <h3 class="text-lg font-semibold text-neutral-100 mb-4">Autos Agregados por Mes</h3>
+        @if (carsByMonth().length > 0 && maxMonthValue() > 0) {
+          <div class="mt-4 flex items-end gap-2 h-48">
+            @for (item of carsByMonth(); track item.label) {
+              <div class="flex-1 flex flex-col items-center gap-2">
+                <div class="flex-1 w-full flex items-end">
+                  <div class="w-full rounded-t transition-all hover:opacity-80 cursor-pointer" 
+                       [style.height.%]="getBarHeight(item.value, maxMonthValue())"
+                       [style.background]="getBarColor($index)"
+                       [style.min-height]="'8px'"
+                       [title]="item.label + ': ' + item.value">
+                  </div>
+                </div>
+                <div class="text-xs text-neutral-400 text-center mt-2">{{ item.label }}</div>
+                <div class="text-xs font-semibold text-neutral-200">{{ item.value }}</div>
+              </div>
+            }
+          </div>
+        } @else {
+          <p class="text-neutral-500 text-sm">No hay datos de fechas disponibles. Los autos existentes pueden no tener fecha de creación.</p>
+        }
+      </div>
+
+      <!-- Autos por año -->
+      <div class="rounded-lg border border-neutral-700 bg-gradient-to-br from-neutral-800 to-neutral-800/50 p-6 shadow-lg">
+        <h3 class="text-lg font-semibold text-neutral-100 mb-4">Autos por Año (Últimos 5 años)</h3>
+        @if (carsByYear().length > 0) {
+          <div class="mt-4 flex items-end gap-3 h-48">
+            @for (item of carsByYear(); track item.label) {
+              <div class="flex-1 flex flex-col items-center gap-2">
+                <div class="flex-1 w-full flex items-end">
+                  <div class="w-full rounded-t transition-all hover:opacity-80 cursor-pointer" 
+                       [style.height.%]="maxYearValue() > 0 ? getBarHeight(item.value, maxYearValue()) : 0"
+                       [style.background]="getBarColor($index)"
+                       [style.min-height]="'8px'"
+                       [title]="item.label + ': ' + item.value">
+                  </div>
+                </div>
+                <div class="text-xs text-neutral-400 text-center mt-2">{{ item.label }}</div>
+                <div class="text-xs font-semibold text-neutral-200">{{ item.value }}</div>
+              </div>
+            }
+          </div>
+        } @else {
+          <p class="text-neutral-500 text-sm">No hay datos disponibles</p>
+        }
+      </div>
+    </div>
+  }
+</section>
+
+

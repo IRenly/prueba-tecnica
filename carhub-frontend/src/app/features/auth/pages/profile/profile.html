@@ -1,0 +1,118 @@
+<section class="space-y-6">
+  <h2 class="text-2xl font-semibold text-neutral-100">Mi Perfil</h2>
+
+  @if (loading && !profile) {
+    <div class="text-center py-8">
+      <p class="text-neutral-400">Cargando...</p>
+    </div>
+  } @else {
+    <!-- Tabs -->
+    <div class="border-b border-neutral-700">
+      <div class="flex gap-4">
+        <button 
+          class="px-4 py-2 font-medium transition-colors"
+          [class.text-blue-400]="activeTab === 'profile'"
+          [class.text-neutral-400]="activeTab !== 'profile'"
+          [class.border-b-2]="activeTab === 'profile'"
+          [class.border-blue-400]="activeTab === 'profile'"
+          (click)="setTab('profile')">
+          Datos Personales
+        </button>
+        <button 
+          class="px-4 py-2 font-medium transition-colors"
+          [class.text-blue-400]="activeTab === 'password'"
+          [class.text-neutral-400]="activeTab !== 'password'"
+          [class.border-b-2]="activeTab === 'password'"
+          [class.border-blue-400]="activeTab === 'password'"
+          (click)="setTab('password')">
+          Cambiar Contraseña
+        </button>
+      </div>
+    </div>
+
+    <!-- Tab de Perfil -->
+    @if (activeTab === 'profile') {
+      <div class="space-y-4">
+        <div>
+          <label class="block text-sm font-medium text-neutral-300 mb-1">Email</label>
+          <input 
+            type="email" 
+            [(ngModel)]="profileForm.email"
+            class="w-full px-3 py-2 bg-neutral-900 text-neutral-100 border border-neutral-700 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
+            placeholder="tu@email.com" />
+        </div>
+
+        <div>
+          <label class="block text-sm font-medium text-neutral-300 mb-1">Nombre Completo</label>
+          <input 
+            type="text" 
+            [(ngModel)]="profileForm.fullName"
+            class="w-full px-3 py-2 bg-neutral-900 text-neutral-100 border border-neutral-700 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
+            placeholder="Tu nombre completo" />
+        </div>
+
+        @if (profile) {
+          <div class="text-sm text-neutral-400">
+            <p><strong>Rol:</strong> {{ profile.role }}</p>
+            <p><strong>Miembro desde:</strong> {{ profile.createdAt | date:'short' }}</p>
+          </div>
+        }
+
+        <button 
+          (click)="updateProfile()"
+          [disabled]="loading"
+          class="px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-md disabled:opacity-50 disabled:cursor-not-allowed">
+          @if (loading) {
+            Guardando...
+          } @else {
+            Guardar Cambios
+          }
+        </button>
+      </div>
+    }
+
+    <!-- Tab de Contraseña -->
+    @if (activeTab === 'password') {
+      <div class="space-y-4">
+        <div>
+          <label class="block text-sm font-medium text-neutral-300 mb-1">Contraseña Actual</label>
+          <input 
+            type="password" 
+            [(ngModel)]="passwordForm.currentPassword"
+            class="w-full px-3 py-2 bg-neutral-900 text-neutral-100 border border-neutral-700 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
+            placeholder="Ingresa tu contraseña actual" />
+        </div>
+
+        <div>
+          <label class="block text-sm font-medium text-neutral-300 mb-1">Nueva Contraseña</label>
+          <input 
+            type="password" 
+            [(ngModel)]="passwordForm.newPassword"
+            class="w-full px-3 py-2 bg-neutral-900 text-neutral-100 border border-neutral-700 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
+            placeholder="Mínimo 6 caracteres, debe incluir un número" />
+        </div>
+
+        <div>
+          <label class="block text-sm font-medium text-neutral-300 mb-1">Confirmar Nueva Contraseña</label>
+          <input 
+            type="password" 
+            [(ngModel)]="passwordConfirm"
+            class="w-full px-3 py-2 bg-neutral-900 text-neutral-100 border border-neutral-700 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
+            placeholder="Confirma tu nueva contraseña" />
+        </div>
+
+        <button 
+          (click)="changePassword()"
+          [disabled]="loading"
+          class="px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-md disabled:opacity-50 disabled:cursor-not-allowed">
+          @if (loading) {
+            Cambiando...
+          } @else {
+            Cambiar Contraseña
+          }
+        </button>
+      </div>
+    }
+  }
+</section>
+

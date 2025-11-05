@@ -10,7 +10,7 @@ import irenly.carhub.domain.ports.in.RegisterUserUseCase;
 import irenly.carhub.domain.ports.out.PasswordHasherPort;
 import irenly.carhub.domain.ports.out.TokenProviderPort;
 import irenly.carhub.domain.ports.out.UserRepositoryPort;
-
+import org.springframework.stereotype.Service;
 import java.time.Instant;
 import java.util.HashMap;
 import java.util.Map;
@@ -19,6 +19,7 @@ import java.util.Map;
  * Servicio de aplicación para autenticación y registro de usuarios.
  * Implementa los casos de uso relacionados con autenticación.
  */
+@Service
 public class AuthService implements RegisterUserUseCase, LoginUseCase {
 
     private final UserRepositoryPort userRepository;
@@ -38,7 +39,7 @@ public class AuthService implements RegisterUserUseCase, LoginUseCase {
         });
         User user = new User(null, email, passwordHasher.hash(rawPassword), fullName, Role.USER, Instant.now());
         return userRepository.save(user);
-    }
+    }   
 
     @Override
     public String login(String email, String rawPassword) {

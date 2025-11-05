@@ -10,6 +10,7 @@ import irenly.carhub.domain.ports.in.admin.UpdateUserRoleUseCase;
 import irenly.carhub.domain.ports.in.admin.UpdateUserUseCase;
 import irenly.carhub.domain.ports.out.CarRepositoryPort;
 import irenly.carhub.domain.ports.out.UserRepositoryPort;
+import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
@@ -18,6 +19,7 @@ import java.util.List;
  * Servicio de aplicación para la administración de usuarios.
  * Requiere privilegios de administrador para todas las operaciones.
  */
+@Service
 public class AdminService implements ListUsersUseCase, UpdateUserRoleUseCase, UpdateUserUseCase, DeleteUserUseCase {
 
     private final UserRepositoryPort userRepository;

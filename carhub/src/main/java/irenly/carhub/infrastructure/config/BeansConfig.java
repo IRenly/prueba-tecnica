@@ -27,25 +27,7 @@ public class BeansConfig {
         };
     }
 
-    @Bean
-    public AuthService authService(UserRepositoryPort userRepositoryPort, PasswordHasherPort passwordHasherPort, TokenProviderPort tokenProviderPort) {
-        return new AuthService(userRepositoryPort, passwordHasherPort, tokenProviderPort);
-    }
 
-    @Bean
-    public CarsService carsService(CarRepositoryPort carRepositoryPort) {
-        return new CarsService(carRepositoryPort);
-    }
-
-    @Bean
-    public AdminService adminService(UserRepositoryPort userRepositoryPort, CarRepositoryPort carRepositoryPort) {
-        return new AdminService(userRepositoryPort, carRepositoryPort);
-    }
-
-    @Bean
-    public ProfileService profileService(UserRepositoryPort userRepositoryPort, PasswordHasherPort passwordHasherPort) {
-        return new ProfileService(userRepositoryPort, passwordHasherPort);
-    }
 }
 
 

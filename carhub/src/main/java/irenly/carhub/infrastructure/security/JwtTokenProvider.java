@@ -45,7 +45,7 @@ public class JwtTokenProvider implements TokenProviderPort {
                 .setIssuedAt(Date.from(now))
                 .setExpiration(Date.from(exp))
                 .signWith(key, SignatureAlgorithm.HS256)
-                .compact();
+                .compact();             
     }
 
     @Override

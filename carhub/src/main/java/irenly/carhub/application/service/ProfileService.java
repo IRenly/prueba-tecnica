@@ -8,11 +8,12 @@ import irenly.carhub.domain.ports.in.ChangePasswordUseCase;
 import irenly.carhub.domain.ports.in.UpdateProfileUseCase;
 import irenly.carhub.domain.ports.out.PasswordHasherPort;
 import irenly.carhub.domain.ports.out.UserRepositoryPort;
-
+import org.springframework.stereotype.Service;
 /**
  * Servicio de aplicación para la gestión del perfil de usuario.
  * Permite actualizar datos personales y cambiar contraseña.
  */
+@Service
 public class ProfileService implements UpdateProfileUseCase, ChangePasswordUseCase {
 
     private final UserRepositoryPort userRepository;

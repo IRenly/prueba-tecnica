@@ -8,7 +8,7 @@ import irenly.carhub.domain.ports.in.cars.DeleteCarUseCase;
 import irenly.carhub.domain.ports.in.cars.ListUserCarsUseCase;
 import irenly.carhub.domain.ports.in.cars.UpdateCarUseCase;
 import irenly.carhub.domain.ports.out.CarRepositoryPort;
-
+import org.springframework.stereotype.Service;
 import java.time.Instant;
 import java.util.List;
 import java.util.Optional;
@@ -17,6 +17,7 @@ import java.util.Optional;
  * Servicio de aplicación para la gestión de autos.
  * Implementa los casos de uso relacionados con vehículos.
  */
+@Service
 public class CarsService implements CreateCarUseCase, ListUserCarsUseCase, UpdateCarUseCase, DeleteCarUseCase {
     private final CarRepositoryPort cars;
 
